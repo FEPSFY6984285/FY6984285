@@ -1,7 +1,370 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENG0018 Conference Project</title>
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
-<html>
-  <head>
-    <img src="WebBanner2026.png" alt="Banner" width="900" height="300">
-  </head>
+<!--
+  HOW TO USE THIS FILE
+  Search for "PASTE". Replace each PASTE line with your own text. Leave the tags around it alone.
+
+  Inside a text box you can also use:
+    ## My subheading                     -> subheading
+    [figure1.png | Figure 1: Caption]    -> picture (upload the file to the repo first)
+    Table 1: Caption                     -> caption (put it on its own line)
+  Tables and bullet lists copied from Word are rebuilt automatically.
+  If your text has a "<" directly before a letter, type &lt; instead.
+-->
+
+<style>
+  body    { background:#ffffff; color:#1c1c1c; font-family:Calibri, Arial, sans-serif; font-size:18px; line-height:1.6; }
+  main    { max-width:900px; margin:0 auto; padding:0 20px 60px; }
+  h1, h2, h3, h4 { font-family:Calibri, Arial, sans-serif; color:#1f3864; }
+  h1      { font-size:28px; font-weight:bold; }
+  h2      { font-size:24px; }
+  h3      { font-size:23px; border-bottom:2px solid #1f3864; padding-bottom:4px; margin-top:36px; }
+  h4      { font-size:19px; font-weight:bold; }
+  a       { color:#1155cc; }
+  hr      { border:0; border-top:1px solid #cccccc; }
+  .banner { display:block; max-width:100%; height:auto; margin:16px 0; }
+  table   { border-collapse:collapse; margin:12px 0; font-size:16px; max-width:100%; }
+  td, th  { border:1px solid #dddddd; text-align:left; padding:8px 14px; }
+  tr:nth-child(even) { background:#eeeeee; }
+  .contents { min-width:280px; }
+  figure  { margin:20px 0; text-align:center; }
+  figure img { max-width:100%; height:auto; }
+  figcaption, .caption { font-size:15px; font-style:italic; color:#444444; }
+  .ref    { padding-left:28px; text-indent:-28px; overflow-wrap:anywhere; }
+  .text, .refs { white-space:pre-wrap; }                 /* before formatting */
+  .formatted   { white-space:normal; }
+  .empty  { background:#fff3b0; padding:8px; }
+  video   { width:100%; max-width:800px; height:auto; background:#000000; }
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- ================= BANNER AND HEADINGS ================= -->
+<img class="banner" src="WebBanner2026.png" alt="University of Surrey banner" width="1200" height="300">
+<h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+<h2>Student URN: <span>PASTE URN</span></h2>
+<hr>
+<!-- ================= TITLE ================= -->
+<h2 id="title"><b>PASTE YOUR ARTICLE TITLE</b></h2>
+<hr>
+
+<!-- ================= TABLE OF CONTENTS ================= -->
+<table class="contents">
+  <tr><th>Table of contents</th></tr>
+  <tr><td><a href="#Abstract">Abstract</a></td></tr>
+  <tr><td><a href="#Introduction">Introduction</a></td></tr>
+  <tr><td><a href="#Analysis">Analysis and discussion</a></td></tr>
+  <tr id="toc-conclusion"><td><a href="#Conclusion">Conclusion</a></td></tr>
+  <tr><td><a href="#References">References</a></td></tr>
+  <tr><td><a href="#Presentation">Presentation</a></td></tr>
+</table>
+
+<!-- ================= ABSTRACT ================= -->
+<h3 id="Abstract">Abstract</h3>
+<div class="text" id="Abstract_InText">
+PASTE YOUR ABSTRACT HERE
+</div>
+
+<!-- ================= INTRODUCTION ================= -->
+<h3 id="Introduction">Introduction</h3>
+<div class="text counted" id="Introduction_InText">
+PASTE YOUR INTRODUCTION HERE
+</div>
+
+<!-- ================= ANALYSIS AND DISCUSSION ================= -->
+<h3 id="Analysis">Analysis and discussion</h3>
+<div class="text counted" id="Analysis_InText">
+PASTE YOUR ANALYSIS AND DISCUSSION HERE
+</div>
+
+<!-- ================= CONCLUSION (hidden if you leave it as it is) ================= -->
+<section id="conclusion-section">
+<h3 id="Conclusion">Conclusion</h3>
+<div class="text counted" id="Conclusion_InText">
+PASTE YOUR CONCLUSION HERE
+</div>
+</section>
+
+<!-- ================= REFERENCES (one per line) ================= -->
+<h3 id="References">References</h3>
+<div class="refs" id="References_InText">
+PASTE YOUR REFERENCES HERE
+</div>
+
+<!-- ================= PRESENTATION ================= -->
+<h3 id="Presentation">Presentation</h3>
+<video src="presentation.mp4" width="800" height="450" controls preload="metadata"></video>
+
+<hr>
+<p id="totalWordCount"></p>
+<div id="last-updated">Loading last update time...</div>
+<button type="button" onclick="verifyLastUpdatedTime()" style="margin:10px 0; padding:8px 16px;">Verify Last Modified Time</button>
+
+</main>
+
+<!-- ================= FORMATTING AND WORD COUNT (no need to edit) ================= -->
+<script>
+// Make an element with some text in it
+function make(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function isPlaceholder(box) {
+  const text = box.textContent.trim();
+  return text === '' || text.startsWith('PASTE ');
+}
+
+// Split a box into lines, keeping any HTML you typed (links, bold, tables)
+function readLines(box) {
+  const blockTags = /^(TABLE|FIGURE|DIV|UL|OL|H[1-6]|PRE|MATH|IMG|P)$/;
+  const lines = [];
+  let line = [];
+  const endLine = () => { lines.push({ nodes: line }); line = []; };
+  box.childNodes.forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      node.textContent.split('\n').forEach((part, i) => {
+        if (i > 0) endLine();
+        if (part) line.push(document.createTextNode(part));
+      });
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      if (blockTags.test(node.tagName.toUpperCase())) { endLine(); lines.push({ block: node }); }
+      else line.push(node);
+    }
+  });
+  endLine();
+  return lines;
+}
+
+// Turn pasted lines into paragraphs, subheadings, lists, tables and figures
+function formatSection(box) {
+  const lines = readLines(box);
+  const out = [];
+  const heading = box.previousElementSibling.textContent.toLowerCase();
+  let list = null;
+  let rows = [];
+
+  const endTable = () => {
+    if (rows.length > 1) {
+      const table = make('table');
+      rows.forEach((row, r) => {
+        const tr = table.insertRow();
+        row.text.split('\t').forEach(cell => tr.appendChild(make(r === 0 ? 'th' : 'td', cell.trim())));
+      });
+      out.push(table);
+    } else if (rows.length === 1) {
+      const p = make('p');
+      p.append(...rows[0].nodes);
+      out.push(p);
+    }
+    rows = [];
+  };
+  const add = el => { endTable(); list = null; out.push(el); };
+
+  lines.forEach(line => {
+    if (line.block) { add(line.block); return; }
+    const text = line.nodes.map(n => n.textContent).join('').replace(/^ +| +$/g, '');
+    const plain = text.trim();
+    if (!plain) { endTable(); list = null; return; }
+    // Skip a section heading that was copied across from Word
+    if (out.length === 0 && plain.toLowerCase().replace(/^[\d.\s]+/, '') === heading) return;
+
+    const figure = plain.match(/^\[\s*([^|\]]+\.(?:png|jpe?g|gif|svg|webp))\s*(?:\|\s*(.*?))?\s*\]$/i);
+    const sub = plain.match(/^##\s*(.+)/);
+    const bullet = /^\s*(?:[•·▪●◦]\s*|- |\d+[.)]\t)/;
+
+    if (figure) {
+      const fig = make('figure');
+      const img = make('img');
+      img.src = figure[1].trim();
+      img.alt = figure[2] || figure[1];
+      fig.appendChild(img);
+      if (figure[2]) fig.appendChild(make('figcaption', figure[2]));
+      add(fig);
+    } else if (sub) {
+      add(make('h4', sub[1]));
+    } else if (bullet.test(text)) {
+      endTable();
+      const tag = /^\s*\d/.test(text) ? 'ol' : 'ul';
+      if (!list || list.tagName.toLowerCase() !== tag) { list = make(tag); out.push(list); }
+      const li = make('li');
+      if (line.nodes[0].nodeType === Node.TEXT_NODE) {
+        line.nodes[0].textContent = line.nodes[0].textContent.replace(bullet, '');
+      }
+      li.append(...line.nodes);
+      list.appendChild(li);
+    } else if (text.split('\t').filter(c => c.trim()).length > 1) {
+      list = null;
+      rows.push({ text: text, nodes: line.nodes });
+    } else {
+      const isCaption = /^(table|figure|fig\.)\s*\d+\s*[:.–—-]/i.test(plain);
+      const p = make('p', '', isCaption ? 'caption' : '');
+      p.append(...line.nodes);
+      add(p);
+    }
+  });
+  endTable();
+  box.replaceChildren(...out);
+  box.classList.add('formatted');
+}
+
+function formatReferences(box) {
+  const refs = box.textContent.split('\n').map(s => s.replace(/\t/g, ' ').trim())
+    .filter(s => s && !/^(\d+\.?\s*)?references$/i.test(s));
+  box.replaceChildren(...refs.map((ref, i) => {
+    const p = make('p', ref, 'ref');
+    const number = ref.match(/^\[?(\d{1,3})[\].)]/);
+    p.id = 'ref-' + (number ? number[1] : i + 1);
+    return p;
+  }));
+  box.classList.add('formatted');
+}
+
+// Replace every match of a pattern in the text of an element (skips existing links)
+function replaceInText(root, pattern, build) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    if (!walker.currentNode.parentElement.closest('a')) nodes.push(walker.currentNode);
+  }
+  nodes.forEach(node => {
+    const text = node.textContent;
+    const matches = [...text.matchAll(pattern)];
+    if (!matches.length) return;
+    const parts = [];
+    let end = 0;
+    matches.forEach(m => {
+      parts.push(text.slice(end, m.index), ...build(m));
+      end = m.index + m[0].length;
+    });
+    parts.push(text.slice(end));
+    node.replaceWith(...parts);
+  });
+}
+
+function link(href, text) {
+  const a = make('a', text);
+  a.href = href;
+  if (!href.startsWith('#')) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+}
+
+// Make web addresses and DOIs clickable
+function linkUrls(root) {
+  replaceInText(root, /https?:\/\/[^\s<>"]+|(?:doi:\s*)?\b10\.\d{4,9}\/[^\s<>"]+/gi, m => {
+    let url = m[0];
+    let tail = '';
+    while (/[.,;\]]$/.test(url) || (url.endsWith(')') && !url.includes('('))) {
+      tail = url.slice(-1) + tail;
+      url = url.slice(0, -1);
+    }
+    const href = /^http/i.test(url) ? url : 'https://doi.org/' + url.replace(/^doi:\s*/i, '');
+    return [link(href, url), tail];
+  });
+}
+
+// Link citations in the text, like [2] or (Smith et al., 2020), to the matching source
+function linkCitations(sections) {
+  const refs = [...document.querySelectorAll('.ref')].map(p => {
+    const text = p.textContent.replace(/https?:\/\/\S+/g, '').replace(/^\[?\d{1,3}[\].)]\s*/, '');
+    const author = text.match(/^([^,(]{2,60}?)\s*[,(]/);
+    const year = text.match(/\b(19|20)\d{2}[a-z]?\b/);
+    const source = p.querySelector('a');
+    return { number: p.id.slice(4), author: author && author[1], year: year && year[0],
+             href: source ? source.href : '#' + p.id };
+  });
+  const find = n => refs.find(r => r.number === n);
+
+  sections.forEach(section => {
+    replaceInText(section, /\[(\d{1,3}(?:\s*[,–-]\s*\d{1,3})*)\]/g, m =>
+      ['[', ...m[1].split(/(\d+)/).filter(s => s).map(s => find(s) ? link(find(s).href, s) : s), ']']);
+
+    refs.forEach(ref => {
+      if (!ref.author || !ref.year) return;
+      const author = ref.author.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(author + '(?:\\s+et al\\.?|\\s+(?:and|&)\\s+[^\\s,()]+)?' +
+        '(?:\\s*\\(\\s*' + ref.year + '\\s*\\)|,?\\s*' + ref.year + '(?![\\da-z]))', 'g');
+      replaceInText(section, pattern, m => [link(ref.href, m[0])]);
+    });
+  });
+}
+
+// Word count: sections after the Abstract and before the References
+// (counts body paragraphs and list items, not headings, tables or captions)
+function displayTotalWordCount() {
+  let total = 0;
+  document.querySelectorAll('.counted:not(.empty)').forEach(section => {
+    section.querySelectorAll('p:not(.caption), li').forEach(el => {
+      total += el.textContent.trim().split(/\s+/).filter(Boolean).length;
+    });
+  });
+  document.getElementById('totalWordCount').textContent = `Total word count: ${total}`;
+}
+
+(function buildPage() {
+  const sections = [...document.querySelectorAll('.text')];
+  sections.forEach(box => {
+    if (isPlaceholder(box)) box.classList.add('empty');
+    else formatSection(box);
+  });
+
+  const refs = document.getElementById('References_InText');
+  if (isPlaceholder(refs)) refs.classList.add('empty');
+  else { formatReferences(refs); linkUrls(refs); }
+
+  const filled = sections.filter(box => !box.classList.contains('empty'));
+  filled.forEach(linkUrls);
+  linkCitations(filled);
+
+  if (document.getElementById('Conclusion_InText').classList.contains('empty')) {
+    document.getElementById('conclusion-section').remove();
+    document.getElementById('toc-conclusion').remove();
+  }
+  displayTotalWordCount();
+})();
+</script>
+
+<!-- ================= LAST MODIFIED TIME (lab H3) ================= -->
+<script>
+async function getLastUpdatedTime() {
+  // Read from the page address: https://USERNAME.github.io/REPOSITORY/
+  const username = location.hostname.split('.')[0];
+  const repo = location.pathname.split('/')[1] || location.hostname;
+  const output = document.getElementById('last-updated');
+  const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+  try {
+    const response = await fetch(url, { headers: { 'Accept': 'application/vnd.github.v3+json' } });
+    if (!response.ok) throw new Error(`Error fetching data: ${response.status}`);
+    const commits = await response.json();
+    const date = new Date(commits[0].commit.committer.date);
+    output.textContent = `Last Modified Time: ${date.toLocaleString('en-GB')}`;
+    return true;
+  } catch (error) {
+    console.error('Error fetching the last updated time:', error);
+    output.textContent = 'Error fetching update time. Please try again later.';
+    return false;
+  }
+}
+
+async function verifyLastUpdatedTime() {
+  document.getElementById('last-updated').textContent = 'Verifying...';
+  if (await getLastUpdatedTime()) {
+    alert('Last modified time has been successfully verified from GitHub API.');
+  }
+}
+
+window.addEventListener('load', getLastUpdatedTime);
+</script>
+</body>
 </html>
