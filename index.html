@@ -136,8 +136,8 @@ document.getElementById('totalWordCount').textContent = `Total word count: ${tot
 <script>
 async function getLastUpdatedTime() {
   // Read from the page address: https://USERNAME.github.io/REPOSITORY/
-  const username = location.hostname.split('.')[0];
-  const repo = location.pathname.split('/')[1] || location.hostname;
+  const username = 'FEPSFY6984285';
+  const repo = 'FY6984285';
   const output = document.getElementById('last-updated');
   const url = `https://api.github.com/repos/${username}/${repo}/commits`;
 
